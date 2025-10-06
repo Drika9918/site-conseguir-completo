@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | CyberX</title>
+    <link rel="stylesheet" href="style-login.css">
+     <link rel="shortcut icon" href="imagem/icon da logo.png"
+    type="image/x-icon">
+</head>
+<body class="auth-page"> 
+
+    <div class="container">
+        <div class="form-card" id="cadastro-card">
+            <div class="title-group">
+                <h2>Junte-se a <span>nós</span>!</h2>
+            </div>
+            <div class="separator"></div>
+
+            <form id="cadastro-form">
+                <div class="input-group">
+                    <label for="cadastro-nome">Nome:</label>
+                    <input type="text" id="cadastro-nome" placeholder="nome completa" required>
+                </div>
+                <div class="input-group">
+                    <label for="cadastro-usuario">Usuário:</label>
+                    <input type="text" id="cadastro-usuario" placeholder="cyber.user" required>
+                </div>
+                <div class="input-group">
+                    <label for="cadastro-email">E-mail:</label>
+                    <input type="email" id="cadastro-email" placeholder="cyber@gmail.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="cadastro-senha">Senha:</label>
+                    <input type="password" id="cadastro-senha" placeholder="@Senha123" required minlength="6">
+                </div>
+                <div class="input-group">
+                    <label for="cadastro-confirma-senha">Confirmar Senha (Simulação de Confirmação por E-mail):</label>
+                    <input type="password" id="cadastro-confirma-senha" placeholder="Repita a senha" required minlength="6">
+                </div>
+
+                <button type="submit" class="btn primary">CADASTRAR</button>
+            </form>
+
+            <div class="switch-link">
+                Já tem conta? <a href="login.html">Fazer Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

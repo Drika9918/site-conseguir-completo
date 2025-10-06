@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap');
+
+/* ================================================================= */
+/* 1. VARIÁVEIS E CONFIGURAÇÕES GLOBAIS */
+/* ================================================================= */
+
+:root {
+    /* Paleta de Cores: Fundo Escuro, Texto Claro, Detalhes em Vermelho Escuro */
+    --bg-color: #1a1a1a;
+    --primary-color: #cc0000; /* Vermelho escuro forte, usado para destaque */
+    --primary-hover-color: #ff3333; /* Vermelho mais claro para hover */
+    --text-color: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --input-border: #333333;
+    --font-family: 'Tektur', sans-serif;
+    --card-shadow: 0 0 20px rgba(204, 0, 0, 0.5); /* Sombra consistente para cards */
+}
+
+* {
+    box-sizing: border-box; /* Garante que padding e border não aumentem o tamanho final */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    line-height: 1.6;
+}
+
+/* ================================================================= */
+/* 2. PÁGINAS DE AUTENTICAÇÃO (.auth-page) */
+/* ================================================================= */
+
+.auth-page {
+    /* Centralização e posicionamento global */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* Fundo de Imagem (Kratos/CyberX) - Ajustado para usar a variável */
+    background-color: #000000;
+    /* VERIFIQUE O CAMINHO DA IMAGEM, ESPAÇOS EM NOMES DE ARQUIVO SÃO RUINS */
+    /* Exemplo: background: url('../imagem/logo-branca-completa.png'); */
+    background: url(imagem/logo\ branca\ completa.png) center center no-repeat;
+    background-size: cover;
+    overflow: hidden;
+}
+
+/* O Overlay Roxo/Blur da tela de login SÓ aparecerá aqui */
+.auth-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Fundo mais escuro para maior contraste */
+    backdrop-filter: blur(8px); /* Blur sutilmente maior */
+    z-index: 1; /* Garante que o overlay fique abaixo do conteúdo (.container) */
+}
+
+/* Garante que o conteúdo fique acima do overlay */
+.container, .container-1 {
+    z-index: 2;
+    position: relative;
+    padding: 30px;
+    width: 50%; /* Ajuste a largura para o media query */
+}
+
+.container-1 {
+    max-width: 500px;
+    padding: 20px;
+}
+
+/* ================================================================= */
+/* 3. CARDS E LAYOUTS */
+/* ================================================================= */
+
+/* Card Principal (Transparente para o fundo) */
+.form-card {
+    background-color: rgba(0, 0, 0, 0.85); /* Fundo semi-transparente mais forte */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+}
+
+.form-card-1 {
+    /* Reaproveitando estilos do form-card */
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+}
+
+/* Títulos e Detalhes */
+h1, h2, h3 {
+    text-transform: uppercase;
+    font-weight: 700; /* Usando valor numérico para consistência */
+    color: var(--text-color);
+}
+
+.title-group h2 {
+    font-size: 2rem; /* Usando REM para escalabilidade */
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* IMAGENS DE TÍTULO */
+
+.title-group img {
+    /* Ajuste de tamanho e posicionamento mais limpo */
+    width: 100%;
+    max-width: 30rem;
+    margin-bottom: 50px;
+    /* Remoção de 'position: relative; top: 50px;' para evitar deslocamento não intencional */
+}
+
+.title-group-1 img {
+    width: 100%;
+    max-width: 50rem;
+    height: auto;
+}
+
+/* ================================================================= */
+/* 4. CAMPOS DE INPUT E FORMULÁRIO */
+/* ================================================================= */
+
+.input-group {
+    text-align: left; /* Alinhamento do container do label/input */
+    margin-bottom: 30px; /* Espaçamento ajustado */
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    text-align: left; /* Label alinhado à esquerda, mais padrão */
+    color: var(--text-color);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%; /* Usa 100% da largura do input-group */
+    padding: 15px 10px; /* Padding vertical e horizontal balanceados */
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--primary-color); /* Borda mais grossa para destaque */
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: border-bottom-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+    /* Remoção de 'text-align: center' no input para ser mais usável */
+}
+
+input:focus {
+    border-bottom-color: var(--primary-hover-color);
+    box-shadow: 0 2px 0 var(--primary-hover-color); /* Sombra sutil no foco */
+    outline: none;
+}
+
+/* Estilo para placeholder */
+input::placeholder {
+    color: rgba(255, 255, 255, 0.4); /* Levemente mais sutil */
+}
+
+/* ================================================================= */
+/* 5. BOTÕES E LINKS */
+/* ================================================================= */
+.form-card-success-card{
+    background-color: rgba(0, 0, 0, 0.85);
+    text-align: center;
+    padding: 40px;
+    border-radius: 10px;
+}
+.btn {
+    width: 100%; /* Botão sempre ocupa 100% da largura, dentro do container */
+    max-width: 300px; /* Limite de largura para botões em formulários */
+    padding: 15px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 15px; /* Espaçamento padrão para botões */
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 10px rgba(204, 0, 0, 0.4);
+}
+
+.btn.primary:hover {
+    background-color: var(--primary-hover-color);
+    color: var(--text-color); /* Mantém a cor do texto para acessibilidade */
+    box-shadow: 0 6px 15px rgba(255, 51, 51, 0.6);
+}
+
+/* Links Adicionais */
+.forgot-password, .switch-link {
+    display: block;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.forgot-password a, .switch-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s, text-decoration 0.3s;
+    font-weight: 500;
+}
+
+.forgot-password a:hover, .switch-link a:hover {
+    color: var(--primary-hover-color);
+    text-decoration: underline;
+}
+
+/* ================================================================= */
+/* 6. MENSAGENS E ESTILOS ESPECÍFICOS */
+/* ================================================================= */
+
+.error-message {
+    color: #ff4d4f; /* Vermelho mais vivo para erro */
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+/* Estilo específico para Sucesso/Confirmação */
+.form-card-success-card h2 {
+    text-transform: none;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.form-card-success-card h3 {
+    text-transform: none;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-top: 10px;
+}
+
+.form-card-success-card .btn {
+    width: auto;
+    max-width: none;
+    padding: 10px 40px;
+    margin-top: 30px;
+    position: relative;
+    top: 20px;
+}
+
+/* ================================================================= */
+/* 7. RESPONSIVIDADE BÁSICA */
+/* ================================================================= */
+
+@media (max-width: 600px) {
+    .container, .container-1 {
+        padding: 20px;
+        max-width: 90%; /* Ocupa 90% da tela em dispositivos móveis */
+    }
+
+    .form-card, .form-card-1 {
+        padding: 20px;
+    }
+
+    .title-group h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}

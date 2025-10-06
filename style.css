@@ -1,0 +1,1003 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap');
+:root {
+  /* Vermelhos */
+  --red-50: #ffe5e5;
+  --red-100: #fca5a5;
+  --red-200: #f87171;
+  --red-300: #ef4444;
+  --red-400: #dc2626;
+  --red-500: #b91c1c;
+  --red-600: #991b1b;
+  --red-700: #7f1d1d;
+  --red-800:#7b0000;
+  /* Brancos */
+  --white: #ffffff;
+  --white-soft: #f9fafb;
+  --white-warm: #fefefe;
+
+  /* Pretos */
+  --black: #000000;
+  --black-soft: #111111;
+  --black-warm: #1a1a1a;
+
+  
+ 
+  /* Cinzas */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+   
+
+}
+*,
+*:before,
+*:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+html,body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(105deg,var(--black)3%, var(--black-warm)100%, var(--black-warm)100%);
+
+  color: var(--white);
+  font-family: 'Manrope', sans-serif;
+  
+}
+/* ======   SCROLLL ======= */
+/* 1. Define a LARGURA da barra de rolagem */
+::-webkit-scrollbar {
+    width: 7px; /* Largura da barra vertical */
+    height: 1px; /* Altura da barra horizontal */
+}
+
+/* 2. Define o FUNDO da barra de rolagem */
+::-webkit-scrollbar-track {
+    background: #1f1d1d; /* Cor de fundo (claro) */
+    border-radius: 1px; /* Bordas arredondadas na 'trilha' */
+}
+
+/* 3. Define o "BOTÃO" ou 'THUMB' (a parte que você arrasta) */
+::-webkit-scrollbar-thumb {
+    background: #860e0e; /* Cor do "botão" (cinza) */
+    border-radius: 8px; /* Bordas arredondadas no "botão" */
+}
+
+/* 4. Define o "BOTÃO" ao passar o mouse */
+::-webkit-scrollbar-thumb:hover {
+    background: #645f5f; /* Cor mais escura ao passar o mouse */
+}
+
+
+/* ================= MODO ESCURO / CLARO ================= */
+body.light-theme {
+  background: linear-gradient(105deg, var(--gray-400) 3%, var(--gray-400) 1%, var(--gray-100) 56%);
+  color: var(--black);
+  width: 100%;
+}
+
+body.light-theme .header,
+body.light-theme .footer {
+  background-color: rgba(255, 255, 255, 0.815);
+  color: var(--black-soft);
+  backdrop-filter: blur(20px);
+  
+}
+
+body.light-theme .home__link {
+  color: var(--black);
+}
+
+body.light-theme .home__link::after {
+  background-color: var(--red-600);
+}
+
+
+body.light-theme .form-button {
+  background-color: var(--red-500);
+  color: var(--gray-100);
+}
+body.light-theme .hero-text{
+  color: var(--black);
+
+}
+body.light-theme .hero-text h1{
+  color: var(--red-800);
+}
+body.light-theme .footer{
+  background-color: var(--red-800);
+  border-top: 2px solid #000000;
+  
+}
+body.light-theme .auth-page{
+   background-color: white;
+}
+body.light-theme .container{
+   color: var(--black);
+}
+body.light-theme .headerText{
+  color: var(--red-800);
+}
+body.light-theme .slide__text-line{
+  color: var(--gray-50);
+}
+body.light-theme .slide-counter{
+  color: var(--gray-400);
+}
+body.light-theme 
+#search-button{
+   background: transparent;
+   color: #000000;
+}
+body.light-theme #search-input::placeholder{
+  color: var(--black);
+}
+body.light-theme  .carrinho-link{
+  color: #7b0000;
+}
+body.light-theme .logo{
+  background-image: url(imagem/logo\ -\ preta\ separada.png);
+}
+body.light-theme .user-icon-link{
+  color: #7b0000;
+}
+body.light-theme .dropdown-content {
+  background-color: var(--red-700);
+}
+body.light-theme .toast-mensagem{
+  color: var(--gray-100);
+}
+body.light-theme .featur{
+  background-color: var(--gray-300);
+}
+body.light-theme .footer-links a:hover, .footer-contact li i{
+ color: #ffffff;
+ 
+}
+/* INICIO */
+
+.header {
+ 
+  display: flex;
+   top: 0px;
+   margin: 0 auto;
+  background-color: rgba(0, 0, 0, 0.281);
+  position: fixed;
+  width: 100%;
+  height: 120px;
+  backdrop-filter: blur(12px);
+    z-index: 9999;  
+  align-items: center;
+
+
+}
+
+/* CONTAINER DA LOGO - DEV*/
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 120px;
+  margin: 0 auto;
+  
+ }
+.logo{
+  display: flex;
+  align-items: left;
+  
+  
+}
+.logo img{
+  height: 8rem;
+  width: auto;
+  position: fixed;
+  left: 2rem;
+  bottom: 10px;
+}
+
+/*Barra de Pesquisa */
+ .search-container {
+  position: fixed;
+  right: 50rem;
+  top: 1rem;
+  
+}
+#search-form {
+    display: flex;
+    min-width: none;
+    width: auto;
+    
+    border-radius: none;
+    background: transparent;
+    overflow: hidden;
+    /* garanti que transicao seja suave */
+    
+}
+#search-form::after {
+    content: ''; 
+    position: absolute;
+    bottom: -4px; 
+    
+    /* MODIFICAÇÕES AQUI */
+    width: 84%; /* Define a linha com 50% da largura do formulário */
+    left: 6%; /* Move 25% para a direita para centralizar (100% - 50%) / 2 = 25% */
+    /* OU use a técnica moderna: */
+    /* left: 50%; 
+    transform: translateX(-50%) scaleX(0); */
+  
+    height: 2px;
+    background-color: var(--red-600); 
+    
+    /* Ajuste para a nova centralização (se você usou 'left: 25%') */
+    transform: scaleX(0); 
+    transform-origin: center; /* Expande do centro para fora */
+    
+    opacity: 0;
+   transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+/* Efeito de expansão */
+#search-form:hover::after,
+#search-form:focus-within::after {
+    transform: scaleX(1); /* Expande para o 50% definido acima */
+    opacity: 1; 
+   
+}
+
+#search-input {
+    flex-grow: 1;
+    border: none;
+
+    font-size: 16px;
+    width: 20rem;
+    outline: none;
+    background: transparent;
+  padding-left: 23px !important;
+  width: 0;
+  opacity: 0;
+  left: 10px;
+  color: #991b1b;
+  visibility: hidden;
+  transition:  width 0.4s ease-in-out, padding 0.4s, opacity 0.3s, visibility 0.4s;
+}
+
+#search-input::placeholder {
+    color: #ffffff;
+  
+ 
+}
+
+#search-button {
+    color: white;
+    border: none;
+    font-size: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+    height: 44px;
+    background: transparent;
+   
+}
+
+/* Quando o mouse estiver SOBRE o formulário, ele expande */
+#search-form:hover {
+    width: 400px; /* Largura expandida desejada */
+}
+
+/* Quando o mouse estiver SOBRE o formulário, mostre o input */
+#search-form:hover #search-input {
+    width: 100%; 
+    padding-left: 28px !important;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* *** IMPORTANTE: Garante que a barra permaneça expandida se o input estiver focado *** */
+/* Isso evita que ela se feche se o usuário estiver digitando */
+#search-form:focus-within {
+    width: 400px; /* Largura expandida desejada */
+}
+#search-form:focus-within #search-input {
+    width: 100%; 
+    padding: 12px 10px; 
+    padding-left: 28px !important;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* LISTA DE LINKS */
+
+.home__list {
+  list-style: none;
+  display: flex;
+   gap: 6rem;
+  font-family: "Tektur", sans-serif;
+  position: relative;
+  top: 2.2rem;
+  right: 20rem;
+  
+  font-size: 18px;
+ 
+}
+.home__list li{
+  list-style: none;
+}
+
+.home__link {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+.home__link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: var(--red-600);
+  transition: width 0.4s ease-in-out;
+}
+
+.home__link:hover::after {
+  width: 100%;
+}
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: none; /* Esconde o submenu por padrão */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--black-soft);
+  border: 1px solid var(--gray-700);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  min-width: 200px;
+  z-index: 1000;
+}
+
+.submenu li a {
+  padding: 10px 20px;
+  display: block;
+  text-decoration: none;
+  color: var(--white);
+  transition: background-color 0.3s ease;
+}
+
+.submenu li a:hover {
+  background-color: var(--gray-700);
+  color: var(--red-400);
+}
+
+/* Nova classe que o JavaScript vai adicionar para mostrar o menu */
+.is-open {
+  display: block;
+}
+
+/*  CARROSSEL  */
+ .swiper {
+      width: 100%;
+      height: 70%;
+      
+      margin-top: 120px ;
+      
+    }
+
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #f7f7f7;
+      display: flex;
+      color: var(--red-600);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+   /* Define a cor padrão das bolinhas */
+   /* Swiper Pagination */
+
+.swiper-pagination-bullet {
+    background-color: var(--gray-700) !important; 
+    opacity: 0.5 !important;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: var(--red-600) !important; 
+    opacity: 1 !important;
+}
+/* icon do carrinho */
+ .carrinho-link {
+            font-size: 1.6em; /* Aumenta o tamanho do ícone */
+            color: #ffffff;
+            position: relative;
+            left: 65rem;
+            bottom: 1.6rem;
+            text-decoration: none;
+        }
+.carrinho-badge {
+    position: absolute;
+    top: -8px; /* Move para cima */
+    right: -20px; /* Move para a direita */
+    background-color: var(--cor-principal); /* Vermelho Cyber */
+    color: #740000;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%; /* Transforma em círculo */
+    min-width: 20px; /* Garante que números de dois dígitos caibam */
+    text-align: center;
+    line-height: 1;
+    display: none; /* Inicia oculto e só aparece se houver itens */
+}
+
+/*  MENSAGEM DE ADIOCIONAMENTO  */
+/* --- MENSAGEM DE CONFIRMAÇÃO RÁPIDA (TOAST) --- */
+.toast-mensagem {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #000; /* Fundo preto sólido */
+    color: var(--cor-texto-claro);
+    border-left: 5px solid #ff0000; /* Linha de sucesso verde/cyber */
+    padding: 15px 25px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateX(100%);
+    z-index: 2000;
+}
+
+.toast-mensagem.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast-mensagem strong {
+    color: #7e0303;
+}
+
+        /* ICON MIMNHA CONTA */
+        /* CONTAINER PRINCIPAL */
+.user-menu-dropdown {
+    position: relative;
+    left: 58rem;
+    bottom: 1.6rem; /* CRUCIAL: O menu absoluto será posicionado em relação a este div */
+    display: inline-block; /* Ocupa apenas o espaço do ícone */
+}
+
+/* ESTILO DO ÍCONE (o link) */
+.user-icon-link {
+    /* Ajuste de cor e tamanho do ícone */
+    font-size: 25px; 
+    color: var(--gray-100); /* Use a cor que você usa no seu tema */
+    display: block;
+    padding: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.user-icon-link:hover {
+    color: var(--red-600); /* Cor ao passar o mouse */
+}
+
+/* O MENU SUSPENSO (Dropdown) */
+.dropdown-content {
+    /* Posicionamento e Estilo */
+    display: block; 
+    position: absolute; 
+    top: 100%; /* Começa logo abaixo do ícone */
+    right: 0; /* Alinha o menu à direita do ícone */
+    z-index: 20; /* Garante que fique acima de outros elementos */
+    
+    /* Cores e Aparência */
+    background-color: rgb(0, 0, 0); /* Fundo branco para o menu */
+    min-width: 160px; /* Largura mínima do menu */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    padding: 0;
+    margin: 0;
+    list-style: none; /* Remove bolinhas da lista */
+    border-radius: 4px;
+    overflow: hidden;
+    
+    /* ESCONDE O MENU POR PADRÃO com ANIMAÇÃO */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px); /* Começa ligeiramente abaixo */
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+/* O EFEITO DE HOVER: Mostrar o menu quando o mouse estiver sobre o contêiner */
+.user-menu-dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); /* Volta para a posição original */
+}
+
+/* ESTILO DOS ITENS DENTRO DO MENU */
+.dropdown-content li a {
+    color: var(--gray-100);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block; /* Ocupa toda a largura do item */
+    white-space: nowrap; /* Impede quebras de linha */
+    transition: background-color 0.3s;
+}
+
+.dropdown-content li a:hover {
+    background-color: var(--gray-100);
+    color: var(--red-600);
+} 
+
+/* ======================================================= */
+/* PRODUTOS (GRID)                     */
+/* ======================================================= */
+
+
+
+.featured-products {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.featured-products h2 {
+    font-family: 'Tektur', sans-serif;
+    font-size: 2.5rem;
+    color: var(--red-800);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+.product-card {
+    background-color: var(--black-soft);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--gray-700);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(220, 38, 38, 0.4);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    padding: 20px;
+    background-color: var(--black-warm);
+}
+
+.product-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-info h3 {
+    font-family: 'Tektur', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white-warm);
+    margin-bottom: 10px;
+    flex-grow: 1;
+}
+
+.product-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.6rem;
+    color: var(--red-300);
+    margin-bottom: 15px;
+    font-weight: bold;
+    
+}
+
+.btn-adicionar-carrinho {
+    background-color: var(--red-800);
+    color: var(--white);
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-transform: uppercase;
+    opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-adicionar-carrinho:hover {
+    background-color: var(--red-600);
+opacity: 1;
+}
+
+
+/* --- TOAST DE CONFIRMAÇÃO (MENSAGEM NA TELA) --- */
+.toast-confirmacao {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--black-soft);
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-left: 5px solid var(--red-800);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+    z-index: 1000;
+}
+
+.toast-confirmacao.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+#toast-message strong {
+    color: var(--red-300);
+}
+
+
+
+
+/* RODAPE */
+/* --- FOOTER CYBERPUNK (NOVO) --- */
+.footer {
+    background-color: var(--black-soft); /* Fundo sutilmente mais claro que o body */
+    color: var(--white);
+    padding: 3rem 1rem;
+    border-top: 1px solid var(--red-800);
+    margin-top: 70px;
+   
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; /* Permite que as seções se quebrem em linhas */
+    justify-content: space-between;
+    gap: 30px; /* Espaço entre as colunas */
+}
+
+.footer-section {
+    flex: 1; /* Permite que as seções cresçam e se contraiam */
+    min-width: 200px; /* Largura mínima para evitar que fiquem muito pequenas */
+}
+
+.footer-title {
+    font-family: 'Tektur', sans-serif;
+    font-size: 1.1rem;
+    color: var(--white); /* Título branco, como na imagem */
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 5px; /* Para a linha de baixo */
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30px; /* Pequena linha abaixo do título */
+    height: 2px;
+    background-color: var(--neon-primary); /* Linha neon */
+    box-shadow: 0 0 5px var(--neon-primary);
+}
+
+/* Seção de Logo e Redes Sociais */
+.footer-logo-social {
+    display: flex;
+      position: relative;
+    right: 10rem;
+    bottom: 50px;
+    flex-direction: column;
+    align-items: flex-start; /* Alinhar logo e ícones à esquerda */
+    min-width: 209px; /* Mais espaço para o logo */
+}
+
+.footer-logo img {
+    width: 28rem; /* Ajuste o tamanho do seu logo aqui */
+    margin-bottom: 0.1rem;
+    position: relative;
+    right: 6rem;
+    filter: drop-shadow(0 0 5px rgba(114, 0, 0, 0.4)); /* Glow sutil no logo */
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--gray-700);
+    color: var(--white);
+    font-size: 1.2rem;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.social-icon:hover {
+    background-color: var(--red-800);
+    color: var(--black-soft);
+    box-shadow: 0 0 12px var(--red-700);
+}
+
+/* Links do Rodapé */
+.footer-links, .footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li, .footer-contact li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a, .footer-contact li {
+    color: var(--gray-500); /* Cor de texto padrão para os links */
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover, .footer-contact li i {
+    color: var(--red-700); /* Brilho neon ao passar o mouse ou nos ícones */
+    text-shadow: 0 0 5px rgba(150, 0, 0, 0.5);
+}
+
+.footer-contact li i {
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+
+/* Seção de Formas de Pagamento */
+.footer-payment-methods {
+    min-width: 280px; /* Garante que tenha espaço para as imagens */
+}
+
+.payment-icons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 colunas como na imagem */
+    gap: 10px; /* Espaço entre os ícones */
+}
+
+.payment-icons img {
+    max-width: 50px; /* Tamanho dos ícones de pagamento */
+    height: auto;
+    filter: brightness(0.8) contrast(1.2); /* Deixa os ícones um pouco mais escuros para o tema */
+    transition: filter 0.3s, transform 0.2s;
+}
+
+.payment-icons img:hover {
+    filter: brightness(1) contrast(1.5) drop-shadow(0 0 5px var(--red-700)); /* Brilho e glow no hover */
+    transform: scale(1.05);
+}
+
+/* Responsividade para o Rodapé */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center; /* Centraliza as seções em telas menores */
+        text-align: center;
+    }
+
+    .footer-section {
+        margin-bottom: 2rem;
+        width: 100%; /* Ocupa toda a largura */
+    }
+
+    .footer-title::after {
+        left: 50%; /* Centraliza a linha do título */
+        transform: translateX(-50%);
+    }
+
+    .footer-logo-social {
+        align-items: center; /* Centraliza o logo e os ícones */
+    }
+
+    .social-icons {
+        justify-content: center; /* Centraliza os ícones */
+    }
+
+    .footer-links, .footer-contact {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centraliza os links */
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-icons {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas em telas muito pequenas */
+    }
+}
+  /* Hero em coluna */
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+    position: relative;
+    bottom: -20px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    text-align: center;
+
+  }
+
+  .image-content {
+    justify-content: center;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .hero-text {
+    flex: 1 1 100%;
+    max-width: 100%;
+    text-align: center;
+ 
+  }
+
+  .image-content {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+}
+
+/* Telas grandes */
+@media (min-width: 1025px) {
+  .hero {
+    flex-direction: row;
+  }
+
+  .hero-text {
+    text-align: left;
+  }
+
+  .buttons {
+    justify-content: flex-start;
+  }
+}
+/* RESPONSIVIDADE */
+@media (max-width: 1024px) {
+  .contact {
+    width: 90%;
+    padding: 90px 5px 40px;
+  }
+
+  .contact__form {
+    max-width: 100%;
+    gap: 2rem;
+  }
+
+  .inputs {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 200px 9px 30px;
+  }
+
+  .contact__title {
+    font-size: 1.8rem;
+  }
+
+  .contact__form {
+    gap: 1.5rem;
+  }
+
+  .inputs {
+    gap: 30px;
+  }
+
+  .contact__message {
+    height: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact {
+    padding: 60px 10px 30px;
+  }
+
+  .contact__title {
+    font-size: 1.5rem;
+  }
+
+  .form-button {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  .contact__label {
+    font-size: 0.8rem;
+  }
+
+  .contact__message {
+    height: 100px;
+  }
+}
